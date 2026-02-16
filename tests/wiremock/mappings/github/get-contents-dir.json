@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/contents/?$"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "type": "file",
+        "size": 26,
+        "name": "README.md",
+        "path": "README.md",
+        "sha": "abc123def456789012345678901234567890abcd",
+        "url": "{{request.baseUrl}}/repos/testuser/hello-world/contents/README.md"
+      },
+      {
+        "type": "dir",
+        "size": 0,
+        "name": "src",
+        "path": "src",
+        "sha": "def456abc789012345678901234567890abcd1234",
+        "url": "{{request.baseUrl}}/repos/testuser/hello-world/contents/src"
+      }
+    ]
+  },
+  "priority": 8
+}

@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/merge_requests/[0-9]+/notes"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 8001,
+        "body": "Could you add more tests for the OAuth flow?",
+        "author": {
+          "id": 1003,
+          "username": "reviewer1",
+          "name": "Reviewer One"
+        },
+        "created_at": "2026-02-05T14:00:00.000Z",
+        "updated_at": "2026-02-05T14:00:00.000Z"
+      }
+    ]
+  }
+}

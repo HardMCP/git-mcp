@@ -1,0 +1,18 @@
+services:
+  github-mock:
+    image: wiremock/wiremock:latest
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./mappings/github:/home/wiremock/mappings
+      - ./__files/github:/home/wiremock/__files
+    command: ["--verbose", "--global-response-templating"]
+
+  gitlab-mock:
+    image: wiremock/wiremock:latest
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./mappings/gitlab:/home/wiremock/mappings
+      - ./__files/gitlab:/home/wiremock/__files
+    command: ["--verbose", "--global-response-templating"]

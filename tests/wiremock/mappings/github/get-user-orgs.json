@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/users/[^/]+/orgs"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "login": "test-org",
+        "id": 5001,
+        "url": "{{request.baseUrl}}/orgs/test-org",
+        "description": "A test organization",
+        "avatar_url": "https://avatars.githubusercontent.com/u/5001"
+      }
+    ]
+  }
+}

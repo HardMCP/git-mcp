@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/pulls"
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "id": 4099,
+      "number": 99,
+      "title": "New PR via stub",
+      "body": "PR body",
+      "state": "open",
+      "url": "{{request.baseUrl}}/repos/testuser/hello-world/pulls/99",
+      "html_url": "https://github.com/testuser/hello-world/pull/99",
+      "issue_url": "{{request.baseUrl}}/repos/testuser/hello-world/issues/99",
+      "comments_url": "{{request.baseUrl}}/repos/testuser/hello-world/issues/99/comments",
+      "review_comments_url": "{{request.baseUrl}}/repos/testuser/hello-world/pulls/99/comments",
+      "user": {
+        "login": "testuser",
+        "id": 1001,
+        "url": "{{request.baseUrl}}/users/testuser"
+      },
+      "head": {
+        "ref": "new-feature",
+        "sha": "fff999eee888ddd777ccc666bbb555aaa444333",
+        "label": "testuser:new-feature"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "abc123def456789012345678901234567890abcd",
+        "label": "testuser:main"
+      },
+      "created_at": "2026-02-16T10:00:00Z",
+      "updated_at": "2026-02-16T10:00:00Z",
+      "changed_files": 0,
+      "additions": 0,
+      "deletions": 0,
+      "commits": 0
+    }
+  }
+}

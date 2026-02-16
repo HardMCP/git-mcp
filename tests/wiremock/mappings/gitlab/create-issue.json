@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/api/v4/projects/[^/]+/issues"
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "id": 3099,
+      "iid": 99,
+      "title": "New test issue",
+      "description": "Created via WireMock stub",
+      "state": "opened",
+      "labels": [],
+      "assignee": null,
+      "author": {
+        "id": 1001,
+        "username": "testuser"
+      },
+      "web_url": "https://gitlab.com/testuser/hello-world/-/issues/99",
+      "created_at": "2026-02-16T10:00:00.000Z",
+      "updated_at": "2026-02-16T10:00:00.000Z"
+    }
+  }
+}

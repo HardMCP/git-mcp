@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/search/code"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "name": "auth.py",
+          "path": "src/auth.py",
+          "sha": "cccc3333dddd4444",
+          "url": "{{request.baseUrl}}/repos/testuser/hello-world/contents/src/auth.py",
+          "html_url": "https://github.com/testuser/hello-world/blob/main/src/auth.py",
+          "repository": {
+            "id": 2001,
+            "name": "hello-world",
+            "full_name": "testuser/hello-world",
+            "owner": { "login": "testuser" },
+            "html_url": "https://github.com/testuser/hello-world",
+            "url": "{{request.baseUrl}}/repos/testuser/hello-world"
+          },
+          "score": 1.0
+        }
+      ]
+    }
+  }
+}

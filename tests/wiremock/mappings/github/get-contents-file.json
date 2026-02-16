@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/contents/.+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "type": "file",
+      "encoding": "base64",
+      "size": 26,
+      "name": "README.md",
+      "path": "README.md",
+      "content": "IyBIZWxsbyBXb3JsZAoKQSB0ZXN0IHJlcG8u",
+      "sha": "abc123def456789012345678901234567890abcd",
+      "url": "{{request.baseUrl}}/repos/testuser/hello-world/contents/README.md",
+      "html_url": "https://github.com/testuser/hello-world/blob/main/README.md",
+      "git_url": "{{request.baseUrl}}/repos/testuser/hello-world/git/blobs/abc123",
+      "download_url": "https://raw.githubusercontent.com/testuser/hello-world/main/README.md",
+      "_links": {
+        "self": "{{request.baseUrl}}/repos/testuser/hello-world/contents/README.md",
+        "git": "{{request.baseUrl}}/repos/testuser/hello-world/git/blobs/abc123",
+        "html": "https://github.com/testuser/hello-world/blob/main/README.md"
+      }
+    }
+  }
+}

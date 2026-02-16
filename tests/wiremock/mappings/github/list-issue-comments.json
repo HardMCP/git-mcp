@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/issues/[0-9]+/comments"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 7001,
+        "body": "I can reproduce this on Chrome mobile.",
+        "user": {
+          "login": "contributor1",
+          "id": 1002
+        },
+        "created_at": "2026-01-20T12:00:00Z",
+        "updated_at": "2026-01-20T12:00:00Z"
+      }
+    ]
+  }
+}

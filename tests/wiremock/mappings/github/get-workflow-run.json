@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/actions/runs/[0-9]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "id": 6001,
+      "name": "CI Pipeline",
+      "node_id": "WFR_123",
+      "head_branch": "main",
+      "head_sha": "abc123def456789012345678901234567890abcd",
+      "run_number": 15,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "{{request.baseUrl}}/repos/testuser/hello-world/actions/runs/6001",
+      "html_url": "https://github.com/testuser/hello-world/actions/runs/6001",
+      "created_at": "2026-02-15T08:00:00Z",
+      "updated_at": "2026-02-15T08:05:00Z",
+      "jobs_url": "{{request.baseUrl}}/repos/testuser/hello-world/actions/runs/6001/jobs"
+    }
+  },
+  "priority": 3
+}
