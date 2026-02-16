@@ -21,7 +21,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         user = await client.get_authenticated_user()
-        return user.to_text()
+        return str(user)
 
     @mcp.tool()
     async def get_user(provider: str = "", username: str = "") -> str:
@@ -35,7 +35,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         user = await client.get_user(username)
-        return user.to_text()
+        return str(user)
 
     @mcp.tool()
     async def list_organizations(
@@ -53,4 +53,4 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         orgs = await client.list_organizations(username=username, per_page=per_page, page=page)
-        return "\n".join(o.to_text() for o in orgs)
+        return "\n".join(str(o) for o in orgs)

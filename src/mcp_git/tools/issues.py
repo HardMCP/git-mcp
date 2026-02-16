@@ -37,7 +37,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         issues = await client.list_issues(repo_path, state=state, labels=labels, assignee=assignee, sort=sort, per_page=per_page, page=page)
-        return "\n".join(i.to_text() for i in issues)
+        return "\n".join(str(i) for i in issues)
 
     @mcp.tool()
     async def get_issue(provider: str = "", repo_path: str = "", issue_number: int = 0) -> str:
@@ -52,7 +52,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         issue = await client.get_issue(repo_path, issue_number)
-        return issue.to_text()
+        return str(issue)
 
     @mcp.tool()
     async def create_issue(
@@ -77,7 +77,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         issue = await client.create_issue(repo_path, title, body=body, labels=labels, assignees=assignees)
-        return issue.to_text()
+        return str(issue)
 
     @mcp.tool()
     async def update_issue(
@@ -106,7 +106,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         issue = await client.update_issue(repo_path, issue_number, title=title, body=body, state=state, labels=labels, assignees=assignees)
-        return issue.to_text()
+        return str(issue)
 
     @mcp.tool()
     async def list_issue_comments(
@@ -126,7 +126,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         comments = await client.list_issue_comments(repo_path, issue_number, per_page=per_page, page=page)
-        return "\n".join(c.to_text() for c in comments)
+        return "\n".join(str(c) for c in comments)
 
     @mcp.tool()
     async def create_issue_comment(
@@ -144,4 +144,4 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         comment = await client.create_issue_comment(repo_path, issue_number, body)
-        return comment.to_text()
+        return str(comment)

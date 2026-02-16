@@ -7,7 +7,7 @@ from typing import Any
 
 from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
 from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.merge_requests import MergeRequest, MRFile, MRComment
+from mcp_git.models.pull_requests import PullRequest, PRFile, PRComment
 from mcp_git.models.pipelines import Pipeline, PipelineJob
 from mcp_git.models.users import User, Organization
 from mcp_git.models.search import CodeResult
@@ -116,45 +116,45 @@ class GitClient(ABC):
     @abstractmethod
     async def create_issue_comment(self, repo_path: str, issue_id: int, body: str) -> IssueComment: ...
 
-    # --- Merge Requests ---
+    # --- Pull Requests ---
 
     @abstractmethod
-    async def list_merge_requests(
+    async def list_pull_requests(
         self, repo_path: str, state: str = "open", per_page: int = 30, page: int = 1,
-    ) -> list[MergeRequest]: ...
+    ) -> list[PullRequest]: ...
 
     @abstractmethod
-    async def get_merge_request(self, repo_path: str, mr_id: int) -> MergeRequest: ...
+    async def get_pull_request(self, repo_path: str, pr_id: int) -> PullRequest: ...
 
     @abstractmethod
-    async def create_merge_request(
+    async def create_pull_request(
         self, repo_path: str, title: str, source_branch: str,
         target_branch: str = "", body: str = "",
-    ) -> MergeRequest: ...
+    ) -> PullRequest: ...
 
     @abstractmethod
-    async def list_mr_comments(
-        self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1,
-    ) -> list[MRComment]: ...
+    async def list_pr_comments(
+        self, repo_path: str, pr_id: int, per_page: int = 30, page: int = 1,
+    ) -> list[PRComment]: ...
 
     @abstractmethod
-    async def create_mr_comment(self, repo_path: str, mr_id: int, body: str) -> MRComment: ...
+    async def create_pr_comment(self, repo_path: str, pr_id: int, body: str) -> PRComment: ...
 
-    async def list_mr_files(
-        self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1,
-    ) -> list[MRFile]:
-        """List files changed in a merge request. Override if supported."""
-        raise NotImplementedError(f"{self.provider_type} does not support list_mr_files")
+    async def list_pr_files(
+        self, repo_path: str, pr_id: int, per_page: int = 30, page: int = 1,
+    ) -> list[PRFile]:
+        """List files changed in a pull request. Override if supported."""
+        raise NotImplementedError(f"{self.provider_type} does not support list_pr_files")
 
-    async def create_mr_review(
-        self, repo_path: str, mr_id: int, body: str, event: str = "COMMENT",
+    async def create_pr_review(
+        self, repo_path: str, pr_id: int, body: str, event: str = "COMMENT",
     ) -> str:
-        """Submit a merge request review. Override if supported."""
-        raise NotImplementedError(f"{self.provider_type} does not support create_mr_review")
+        """Submit a pull request review. Override if supported."""
+        raise NotImplementedError(f"{self.provider_type} does not support create_pr_review")
 
-    async def list_mr_changes(self, repo_path: str, mr_id: int) -> str:
-        """Get diff/changes for a merge request. Override if supported."""
-        raise NotImplementedError(f"{self.provider_type} does not support list_mr_changes")
+    async def list_pr_changes(self, repo_path: str, pr_id: int) -> str:
+        """Get diff/changes for a pull request. Override if supported."""
+        raise NotImplementedError(f"{self.provider_type} does not support list_pr_changes")
 
     # --- Pipelines / CI ---
 

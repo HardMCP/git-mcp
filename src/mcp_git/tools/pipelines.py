@@ -33,7 +33,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         pipelines = await client.list_pipelines(repo_path, ref=ref, status=status, per_page=per_page, page=page)
-        return "\n".join(p.to_text() for p in pipelines)
+        return "\n".join(str(p) for p in pipelines)
 
     @mcp.tool()
     async def get_pipeline(
@@ -50,7 +50,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         pipeline = await client.get_pipeline(repo_path, pipeline_id)
-        return pipeline.to_text()
+        return str(pipeline)
 
     @mcp.tool()
     async def list_pipeline_jobs(
@@ -70,7 +70,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         jobs = await client.list_pipeline_jobs(repo_path, pipeline_id, per_page=per_page, page=page)
-        return "\n".join(j.to_text() for j in jobs)
+        return "\n".join(str(j) for j in jobs)
 
     @mcp.tool()
     async def get_job_log(
@@ -142,4 +142,4 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         pipeline = await client.trigger_pipeline(repo_path, ref, inputs=inputs)
-        return pipeline.to_text()
+        return str(pipeline)

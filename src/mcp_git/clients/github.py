@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import base64
-import re
 import time
 from typing import Any
 
@@ -13,7 +12,7 @@ import httpx
 from mcp_git.clients.base import GitClient
 from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
 from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.merge_requests import MergeRequest, MRFile, MRComment
+from mcp_git.models.pull_requests import PullRequest, PRFile, PRComment
 from mcp_git.models.pipelines import Pipeline, PipelineJob
 from mcp_git.models.users import User, Organization
 from mcp_git.models.search import CodeResult
@@ -230,42 +229,42 @@ class GitHubClient(GitClient):
         c = await self._post(f"/repos/{owner}/{repo}/issues/{issue_id}/comments", json={"body": body})
         return IssueComment(id=c.get("id", 0), body=c.get("body", ""), author=(c.get("user") or {}).get("login", ""), created_at=c.get("created_at", ""))
 
-    # --- Merge Requests (PRs) ---
+    # --- Pull Requests ---
 
-    async def list_merge_requests(self, repo_path: str, state: str = "open", per_page: int = 30, page: int = 1) -> list[MergeRequest]:
+    async def list_pull_requests(self, repo_path: str, state: str = "open", per_page: int = 30, page: int = 1) -> list[PullRequest]:
         owner, repo = self._split(repo_path)
         data = await self._get(f"/repos/{owner}/{repo}/pulls", params={"state": state, "per_page": min(per_page, 100), "page": page})
-        return [self._map_mr(pr) for pr in data]
+        return [self._map_pr(pr) for pr in data]
 
-    async def get_merge_request(self, repo_path: str, mr_id: int) -> MergeRequest:
+    async def get_pull_request(self, repo_path: str, pr_id: int) -> PullRequest:
         owner, repo = self._split(repo_path)
-        return self._map_mr(await self._get(f"/repos/{owner}/{repo}/pulls/{mr_id}"))
+        return self._map_pr(await self._get(f"/repos/{owner}/{repo}/pulls/{pr_id}"))
 
-    async def create_merge_request(self, repo_path: str, title: str, source_branch: str, target_branch: str = "", body: str = "") -> MergeRequest:
+    async def create_pull_request(self, repo_path: str, title: str, source_branch: str, target_branch: str = "", body: str = "") -> PullRequest:
         owner, repo = self._split(repo_path)
         payload = {"title": title, "head": source_branch, "base": target_branch or "main", "body": body}
-        return self._map_mr(await self._post(f"/repos/{owner}/{repo}/pulls", json=payload))
+        return self._map_pr(await self._post(f"/repos/{owner}/{repo}/pulls", json=payload))
 
-    async def list_mr_comments(self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1) -> list[MRComment]:
+    async def list_pr_comments(self, repo_path: str, pr_id: int, per_page: int = 30, page: int = 1) -> list[PRComment]:
         owner, repo = self._split(repo_path)
-        data = await self._get(f"/repos/{owner}/{repo}/pulls/{mr_id}/comments", params={"per_page": min(per_page, 100), "page": page})
-        return [MRComment(id=c.get("id", 0), body=c.get("body", ""), author=(c.get("user") or {}).get("login", ""), created_at=c.get("created_at", "")) for c in data]
+        data = await self._get(f"/repos/{owner}/{repo}/pulls/{pr_id}/comments", params={"per_page": min(per_page, 100), "page": page})
+        return [PRComment(id=c.get("id", 0), body=c.get("body", ""), author=(c.get("user") or {}).get("login", ""), created_at=c.get("created_at", "")) for c in data]
 
-    async def create_mr_comment(self, repo_path: str, mr_id: int, body: str) -> MRComment:
+    async def create_pr_comment(self, repo_path: str, pr_id: int, body: str) -> PRComment:
         owner, repo = self._split(repo_path)
-        c = await self._post(f"/repos/{owner}/{repo}/issues/{mr_id}/comments", json={"body": body})
-        return MRComment(id=c.get("id", 0), body=c.get("body", ""), author=(c.get("user") or {}).get("login", ""), created_at=c.get("created_at", ""))
+        c = await self._post(f"/repos/{owner}/{repo}/issues/{pr_id}/comments", json={"body": body})
+        return PRComment(id=c.get("id", 0), body=c.get("body", ""), author=(c.get("user") or {}).get("login", ""), created_at=c.get("created_at", ""))
 
-    async def list_mr_files(self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1) -> list[MRFile]:
+    async def list_pr_files(self, repo_path: str, pr_id: int, per_page: int = 30, page: int = 1) -> list[PRFile]:
         owner, repo = self._split(repo_path)
-        data = await self._get(f"/repos/{owner}/{repo}/pulls/{mr_id}/files", params={"per_page": min(per_page, 100), "page": page})
-        return [MRFile(filename=f.get("filename", ""), status=f.get("status", ""), additions=f.get("additions", 0), deletions=f.get("deletions", 0), patch=f.get("patch", "")) for f in data]
+        data = await self._get(f"/repos/{owner}/{repo}/pulls/{pr_id}/files", params={"per_page": min(per_page, 100), "page": page})
+        return [PRFile(filename=f.get("filename", ""), status=f.get("status", ""), additions=f.get("additions", 0), deletions=f.get("deletions", 0), patch=f.get("patch", "")) for f in data]
 
-    async def create_mr_review(self, repo_path: str, mr_id: int, body: str, event: str = "COMMENT") -> str:
+    async def create_pr_review(self, repo_path: str, pr_id: int, body: str, event: str = "COMMENT") -> str:
         if event.upper() != "COMMENT":
             return "===\nerror: Only COMMENT reviews are allowed. APPROVE and REQUEST_CHANGES are blocked.\n==="
         owner, repo = self._split(repo_path)
-        data = await self._post(f"/repos/{owner}/{repo}/pulls/{mr_id}/reviews", json={"body": body, "event": "COMMENT"})
+        data = await self._post(f"/repos/{owner}/{repo}/pulls/{pr_id}/reviews", json={"body": body, "event": "COMMENT"})
         return f"===\nid: {data.get('id', '')}\nstate: {data.get('state', '')}\n---\n{data.get('body', '')}\n==="
 
     # --- Pipelines (Actions) ---
@@ -303,9 +302,7 @@ class GitHubClient(GitClient):
         return f"===\nrun_id: {pipeline_id}\nstatus: rerun_requested\n==="
 
     async def trigger_pipeline(self, repo_path: str, ref: str, inputs: dict[str, str] | None = None) -> Pipeline:
-        # GitHub requires a workflow_id — this triggers all dispatchable workflows
         owner, repo = self._split(repo_path)
-        # List workflows, trigger each that supports dispatch
         wf_data = await self._get(f"/repos/{owner}/{repo}/actions/workflows", params={"per_page": 100})
         workflows = wf_data.get("workflows", [])
         triggered = None
@@ -387,11 +384,11 @@ class GitHubClient(GitClient):
         )
 
     @staticmethod
-    def _map_mr(d: dict) -> MergeRequest:
+    def _map_pr(d: dict) -> PullRequest:
         user = d.get("user", {}) or {}
         head = d.get("head", {}) or {}
         base_d = d.get("base", {}) or {}
-        return MergeRequest(
+        return PullRequest(
             id=d.get("id", 0), number=d.get("number", 0), title=d.get("title", ""),
             body=d.get("body", "") or "", state=d.get("state", "open"),
             source_branch=head.get("ref", ""), target_branch=base_d.get("ref", ""),

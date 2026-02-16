@@ -27,14 +27,14 @@ def register(mcp: FastMCP) -> None:
         client = get_client(provider)
         total, results = await client.search_code(query, per_page=per_page, page=page)
         header = f"total_count: {total}"
-        body = "\n".join(r.to_text() for r in results)
+        body = "\n".join(str(r) for r in results)
         return f"{header}\n{body}"
 
     @mcp.tool()
     async def search_issues(
         provider: str = "", query: str = "", per_page: int = 30, page: int = 1,
     ) -> str:
-        """Search issues and merge requests. GitHub only.
+        """Search issues and pull requests. GitHub only.
 
         Requires: GitHub — Issues: Read
 
@@ -47,7 +47,7 @@ def register(mcp: FastMCP) -> None:
         client = get_client(provider)
         total, results = await client.search_issues(query, per_page=per_page, page=page)
         header = f"total_count: {total}"
-        body = "\n".join(r.to_text() for r in results)
+        body = "\n".join(str(r) for r in results)
         return f"{header}\n{body}"
 
     @mcp.tool()
@@ -67,5 +67,5 @@ def register(mcp: FastMCP) -> None:
         client = get_client(provider)
         total, results = await client.search_repos(query, per_page=per_page, page=page)
         header = f"total_count: {total}"
-        body = "\n".join(r.to_text() for r in results)
+        body = "\n".join(str(r) for r in results)
         return f"{header}\n{body}"

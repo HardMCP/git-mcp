@@ -35,7 +35,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         repos = await client.list_repos(owner=owner, org=org, visibility=visibility, sort=sort, per_page=per_page, page=page)
-        return "\n".join(r.to_text() for r in repos)
+        return "\n".join(str(r) for r in repos)
 
     @mcp.tool()
     async def get_repo(provider: str = "", repo_path: str = "") -> str:
@@ -49,7 +49,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         repo = await client.get_repo(repo_path)
-        return repo.to_text()
+        return str(repo)
 
     @mcp.tool()
     async def create_repo(
@@ -74,7 +74,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         repo = await client.create_repo(name=name, description=description, private=private, auto_init=auto_init, org=org)
-        return repo.to_text()
+        return str(repo)
 
     @mcp.tool()
     async def list_branches(
@@ -92,7 +92,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         branches = await client.list_branches(repo_path, per_page=per_page, page=page)
-        return "\n".join(b.to_text() for b in branches)
+        return "\n".join(str(b) for b in branches)
 
     @mcp.tool()
     async def get_branch(provider: str = "", repo_path: str = "", branch: str = "") -> str:
@@ -107,7 +107,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         b = await client.get_branch(repo_path, branch)
-        return b.to_text()
+        return str(b)
 
     @mcp.tool()
     async def create_branch(
@@ -125,7 +125,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         b = await client.create_branch(repo_path, branch, from_ref)
-        return b.to_text()
+        return str(b)
 
     @mcp.tool()
     async def list_repo_tree(
@@ -146,7 +146,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         items = await client.list_repo_tree(repo_path, path=path, ref=ref, per_page=per_page, page=page)
-        return "\n".join(i.to_text() for i in items)
+        return "\n".join(str(i) for i in items)
 
     @mcp.tool()
     async def get_file(
@@ -164,7 +164,7 @@ def register(mcp: FastMCP) -> None:
         """
         client = get_client(provider)
         fc = await client.get_file(repo_path, file_path, ref=ref)
-        return fc.to_text()
+        return str(fc)
 
     @mcp.tool()
     async def create_or_update_file(

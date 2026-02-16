@@ -11,7 +11,7 @@ import gitlab as gl
 from mcp_git.clients.base import GitClient
 from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
 from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.merge_requests import MergeRequest, MRComment
+from mcp_git.models.pull_requests import PullRequest, PRComment
 from mcp_git.models.pipelines import Pipeline, PipelineJob
 from mcp_git.models.users import User, Organization
 
@@ -188,36 +188,36 @@ class GitLabClient(GitClient):
 
     # --- Merge Requests ---
 
-    async def list_merge_requests(self, repo_path: str, state: str = "open", per_page: int = 30, page: int = 1) -> list[MergeRequest]:
+    async def list_pull_requests(self, repo_path: str, state: str = "open", per_page: int = 30, page: int = 1) -> list[PullRequest]:
         p = await self._get_project_async(repo_path)
         gl_state = "opened" if state == "open" else state
         mrs = await asyncio.to_thread(p.mergerequests.list, state=gl_state, per_page=per_page, page=page)
         return [self._map_mr(mr.attributes) for mr in mrs]
 
-    async def get_merge_request(self, repo_path: str, mr_id: int) -> MergeRequest:
+    async def get_pull_request(self, repo_path: str, mr_id: int) -> PullRequest:
         p = await self._get_project_async(repo_path)
         mr = await asyncio.to_thread(p.mergerequests.get, mr_id)
         return self._map_mr(mr.attributes)
 
-    async def create_merge_request(self, repo_path: str, title: str, source_branch: str, target_branch: str = "", body: str = "") -> MergeRequest:
+    async def create_pull_request(self, repo_path: str, title: str, source_branch: str, target_branch: str = "", body: str = "") -> PullRequest:
         p = await self._get_project_async(repo_path)
         data = {"source_branch": source_branch, "target_branch": target_branch or "main", "title": title, "description": body}
         mr = await asyncio.to_thread(p.mergerequests.create, data)
         return self._map_mr(mr.attributes)
 
-    async def list_mr_comments(self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1) -> list[MRComment]:
+    async def list_pr_comments(self, repo_path: str, mr_id: int, per_page: int = 30, page: int = 1) -> list[PRComment]:
         p = await self._get_project_async(repo_path)
         mr = await asyncio.to_thread(p.mergerequests.get, mr_id)
         notes = await asyncio.to_thread(mr.notes.list, per_page=per_page, page=page)
-        return [MRComment(id=n.attributes.get("id", 0), body=n.attributes.get("body", ""), author=(n.attributes.get("author") or {}).get("username", ""), created_at=n.attributes.get("created_at", "")) for n in notes]
+        return [PRComment(id=n.attributes.get("id", 0), body=n.attributes.get("body", ""), author=(n.attributes.get("author") or {}).get("username", ""), created_at=n.attributes.get("created_at", "")) for n in notes]
 
-    async def create_mr_comment(self, repo_path: str, mr_id: int, body: str) -> MRComment:
+    async def create_pr_comment(self, repo_path: str, mr_id: int, body: str) -> PRComment:
         p = await self._get_project_async(repo_path)
         mr = await asyncio.to_thread(p.mergerequests.get, mr_id)
         note = await asyncio.to_thread(mr.notes.create, {"body": body})
-        return MRComment(id=note.attributes.get("id", 0), body=note.attributes.get("body", ""), author=(note.attributes.get("author") or {}).get("username", ""), created_at=note.attributes.get("created_at", ""))
+        return PRComment(id=note.attributes.get("id", 0), body=note.attributes.get("body", ""), author=(note.attributes.get("author") or {}).get("username", ""), created_at=note.attributes.get("created_at", ""))
 
-    async def list_mr_changes(self, repo_path: str, mr_id: int) -> str:
+    async def list_pr_changes(self, repo_path: str, mr_id: int) -> str:
         p = await self._get_project_async(repo_path)
         mr = await asyncio.to_thread(p.mergerequests.get, mr_id)
         changes_data = await asyncio.to_thread(mr.changes)
@@ -322,14 +322,14 @@ class GitLabClient(GitClient):
         )
 
     @staticmethod
-    def _map_mr(d: dict) -> MergeRequest:
+    def _map_mr(d: dict) -> PullRequest:
         author = d.get("author") or {}
         author_str = author.get("username", "") if isinstance(author, dict) else ""
         state = d.get("state", "")
         if state == "opened":
             state = "open"
         changes = d.get("changes_count")
-        return MergeRequest(
+        return PullRequest(
             id=d.get("id", 0), number=d.get("iid", 0), title=d.get("title", ""),
             body=d.get("description", "") or "", state=state,
             source_branch=d.get("source_branch", ""), target_branch=d.get("target_branch", ""),
