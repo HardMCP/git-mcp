@@ -655,6 +655,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "pygithub" },
     { name = "python-gitlab" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -669,6 +670,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.0.0" },
     { name = "pygithub", specifier = ">=2.0.0" },
     { name = "python-gitlab", specifier = ">=4.0.0" },
+    { name = "uvicorn", specifier = ">=0.40.0" },
 ]
 
 [package.metadata.requires-dev]

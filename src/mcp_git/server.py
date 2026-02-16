@@ -44,7 +44,22 @@ async def list_providers() -> str:
 
 def main():
     """Run the MCP server."""
-    mcp.run()
+    import os
+
+    transport = os.environ.get("MCP_TRANSPORT", "stdio")
+    if transport in ("sse", "streamable-http"):
+        from mcp_git.auth import TokenAuthMiddleware
+
+        app = mcp.http_app(transport=transport)
+        app.add_middleware(TokenAuthMiddleware)
+
+        import uvicorn
+
+        host = os.environ.get("MCP_HOST", "0.0.0.0")
+        port = int(os.environ.get("MCP_PORT", "8000"))
+        uvicorn.run(app, host=host, port=port)
+    else:
+        mcp.run()
 
 
 if __name__ == "__main__":
