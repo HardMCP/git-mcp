@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/repository/tree"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": "abc123def456789012345678901234567890abcd",
+        "name": "README.md",
+        "type": "blob",
+        "path": "README.md",
+        "mode": "100644"
+      },
+      {
+        "id": "def456abc789012345678901234567890abcd1234",
+        "name": "src",
+        "type": "tree",
+        "path": "src",
+        "mode": "040000"
+      }
+    ]
+  }
+}

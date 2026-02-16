@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/issues"
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "id": 3099,
+      "number": 99,
+      "title": "New test issue",
+      "body": "Created via WireMock stub",
+      "state": "open",
+      "url": "{{request.baseUrl}}/repos/testuser/hello-world/issues/99",
+      "html_url": "https://github.com/testuser/hello-world/issues/99",
+      "user": {
+        "login": "testuser",
+        "id": 1001
+      },
+      "labels": [],
+      "assignee": null,
+      "created_at": "2026-02-16T10:00:00Z",
+      "updated_at": "2026-02-16T10:00:00Z"
+    }
+  }
+}

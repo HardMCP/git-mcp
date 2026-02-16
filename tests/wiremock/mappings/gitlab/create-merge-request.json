@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPathPattern": "/api/v4/projects/[^/]+/merge_requests"
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "id": 4099,
+      "iid": 99,
+      "title": "New MR via stub",
+      "description": "MR body",
+      "state": "opened",
+      "source_branch": "new-feature",
+      "target_branch": "main",
+      "author": {
+        "id": 1001,
+        "username": "testuser"
+      },
+      "web_url": "https://gitlab.com/testuser/hello-world/-/merge_requests/99",
+      "created_at": "2026-02-16T10:00:00.000Z",
+      "updated_at": "2026-02-16T10:00:00.000Z"
+    }
+  }
+}

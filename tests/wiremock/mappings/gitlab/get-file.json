@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/repository/files/.+"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "file_name": "README.md",
+      "file_path": "README.md",
+      "size": 26,
+      "encoding": "base64",
+      "content": "IyBIZWxsbyBXb3JsZAoKQSB0ZXN0IHJlcG8u",
+      "content_sha256": "abc123",
+      "ref": "main",
+      "blob_id": "abc123def456",
+      "commit_id": "abc123def456789012345678901234567890abcd",
+      "last_commit_id": "abc123def456789012345678901234567890abcd"
+    }
+  }
+}

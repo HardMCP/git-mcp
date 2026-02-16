@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/pipelines/[0-9]+/jobs"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 9001,
+        "name": "build",
+        "stage": "build",
+        "status": "success",
+        "duration": 150.5,
+        "started_at": "2026-02-15T08:00:30.000Z",
+        "finished_at": "2026-02-15T08:03:00.000Z",
+        "web_url": "https://gitlab.com/testuser/hello-world/-/jobs/9001"
+      },
+      {
+        "id": 9002,
+        "name": "test",
+        "stage": "test",
+        "status": "success",
+        "duration": 105.0,
+        "started_at": "2026-02-15T08:03:05.000Z",
+        "finished_at": "2026-02-15T08:04:50.000Z",
+        "web_url": "https://gitlab.com/testuser/hello-world/-/jobs/9002"
+      }
+    ]
+  }
+}

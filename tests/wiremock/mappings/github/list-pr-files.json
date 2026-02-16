@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/repos/[^/]+/[^/]+/pulls/[0-9]+/files"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "sha": "bbbb2222cccc3333",
+        "filename": "src/auth.py",
+        "status": "added",
+        "additions": 80,
+        "deletions": 0,
+        "changes": 80,
+        "patch": "@@ -0,0 +1,80 @@\n+import oauth2\n+..."
+      },
+      {
+        "sha": "dddd4444eeee5555",
+        "filename": "src/config.py",
+        "status": "modified",
+        "additions": 40,
+        "deletions": 30,
+        "changes": 70,
+        "patch": "@@ -10,5 +10,15 @@\n-old_config\n+new_config"
+      }
+    ]
+  }
+}

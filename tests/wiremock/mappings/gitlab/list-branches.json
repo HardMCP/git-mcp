@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/repository/branches"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "name": "main",
+        "commit": {
+          "id": "abc123def456789012345678901234567890abcd",
+          "message": "Initial commit"
+        },
+        "protected": true,
+        "merged": false
+      },
+      {
+        "name": "feature-branch",
+        "commit": {
+          "id": "def456abc789012345678901234567890abcd1234",
+          "message": "Add feature"
+        },
+        "protected": false,
+        "merged": false
+      }
+    ]
+  }
+}

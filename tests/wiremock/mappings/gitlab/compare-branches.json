@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/repository/compare"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "commits": [
+        {
+          "id": "def456abc789",
+          "message": "Add feature",
+          "author_name": "Test User"
+        }
+      ],
+      "diffs": [
+        {
+          "old_path": "README.md",
+          "new_path": "README.md",
+          "diff": "@@ -1 +1,2 @@\n # Hello World\n+Updated"
+        }
+      ],
+      "compare_timeout": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v4/projects"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 2001,
+        "name": "hello-world",
+        "name_with_namespace": "testuser / hello-world",
+        "path": "hello-world",
+        "path_with_namespace": "testuser/hello-world",
+        "description": "A sample project for testing",
+        "visibility": "public",
+        "default_branch": "main",
+        "web_url": "https://gitlab.com/testuser/hello-world",
+        "created_at": "2024-06-01T10:00:00.000Z",
+        "star_count": 12,
+        "forks_count": 3
+      },
+      {
+        "id": 2002,
+        "name": "private-project",
+        "name_with_namespace": "testuser / private-project",
+        "path": "private-project",
+        "path_with_namespace": "testuser/private-project",
+        "description": "A private project",
+        "visibility": "private",
+        "default_branch": "main",
+        "web_url": "https://gitlab.com/testuser/private-project",
+        "created_at": "2025-03-15T08:00:00.000Z",
+        "star_count": 0,
+        "forks_count": 0
+      }
+    ]
+  }
+}

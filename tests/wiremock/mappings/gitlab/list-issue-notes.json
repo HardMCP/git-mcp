@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/api/v4/projects/[^/]+/issues/[0-9]+/notes"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 7001,
+        "body": "I can reproduce this on Chrome mobile.",
+        "author": {
+          "id": 1002,
+          "username": "contributor1",
+          "name": "Contributor One"
+        },
+        "created_at": "2026-01-20T12:00:00.000Z",
+        "updated_at": "2026-01-20T12:00:00.000Z"
+      }
+    ]
+  }
+}

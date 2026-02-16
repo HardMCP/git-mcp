@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v4/groups"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": [
+      {
+        "id": 5001,
+        "name": "test-group",
+        "path": "test-group",
+        "description": "A test group for development",
+        "web_url": "https://gitlab.com/groups/test-group",
+        "visibility": "private"
+      }
+    ]
+  }
+}
