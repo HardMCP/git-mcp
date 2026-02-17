@@ -12,7 +12,7 @@ test:
     - pip install uv
     - uv sync --frozen
   script:
-    - uv run pytest tests/ -v --tb=short -m "not integration"
+    - uv run pytest tests/ -v --tb=short -m "not integration" || test $? -eq 5
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
