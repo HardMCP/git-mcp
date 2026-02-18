@@ -6,8 +6,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application source
+# Copy application source and install project
+COPY pyproject.toml .
 COPY src/ src/
+RUN pip install --no-cache-dir --no-deps .
 
 # Runtime configuration
 ENV MCP_TRANSPORT=sse
