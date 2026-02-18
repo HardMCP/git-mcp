@@ -10,7 +10,7 @@ test:
   image: python:3.13-slim
   before_script:
     - pip install --no-cache-dir -r requirements.txt
-    - pip install --no-cache-dir -r requirements-dev.txt || true
+    - pip install --no-cache-dir pytest pytest-asyncio
   script:
     - python -m pytest tests/ -v --tb=short -m "not integration" || test $? -eq 5
   rules:
