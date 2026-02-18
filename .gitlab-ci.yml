@@ -1,0 +1,48 @@
+stages:
+  - test
+  - build
+
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+
+test:
+  stage: test
+  image: python:3.13-slim
+  before_script:
+    - pip install --no-cache-dir uv
+    - uv sync --frozen
+  script:
+    - uv run pytest tests/ -v --tb=short -m "not integration" || test $? -eq 5
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-mr:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - docker build -t $IMAGE_NAME:mr-$CI_MERGE_REQUEST_IID .
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+
+build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - TAG=$(echo $CI_COMMIT_TIMESTAMP | cut -d'T' -f1 | tr '-' '.')-${CI_PIPELINE_IID}
+    - docker build -t $IMAGE_NAME:$TAG -t $IMAGE_NAME:$CI_COMMIT_SHORT_SHA -t $IMAGE_NAME:latest .
+    - docker push $IMAGE_NAME:$TAG
+    - docker push $IMAGE_NAME:$CI_COMMIT_SHORT_SHA
+    - docker push $IMAGE_NAME:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
