@@ -9,10 +9,10 @@ test:
   stage: test
   image: python:3.13-slim
   before_script:
-    - pip install --no-cache-dir -r requirements.txt
-    - pip install --no-cache-dir pytest pytest-asyncio
+    - pip install --no-cache-dir uv
+    - uv sync --frozen
   script:
-    - python -m pytest tests/ -v --tb=short -m "not integration" || test $? -eq 5
+    - uv run pytest tests/ -v --tb=short -m "not integration" || test $? -eq 5
   rules:
     - if: $CI_MERGE_REQUEST_IID
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
