@@ -46,12 +46,14 @@ Our client automates these calls and maps responses to unified Pydantic models.
 
 import pytest
 
-from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
-from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.pull_requests import PullRequest, PRFile, PRComment
-from mcp_git.models.pipelines import Pipeline, PipelineJob
-from mcp_git.models.users import User, Organization
-from mcp_git.models.search import CodeResult
+from hardmcp.models.git import (
+    Repo, Branch, FileContent, TreeItem,
+    Issue, IssueComment,
+    PullRequest, PRFile, PRComment,
+    Pipeline, PipelineJob,
+    User, Organization,
+    CodeResult,
+)
 
 pytestmark = [pytest.mark.integration, pytest.mark.asyncio]
 

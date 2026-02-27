@@ -10,23 +10,26 @@ from github import Github, GithubException
 from github.Repository import Repository as GHRepo
 from github.PaginatedList import PaginatedList
 
-from mcp_git.clients.base import GitClient
-from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
-from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.pull_requests import PullRequest, PRFile, PRComment
-from mcp_git.models.pipelines import Pipeline, PipelineJob
-from mcp_git.models.users import User, Organization
-from mcp_git.models.search import CodeResult
+from hardmcp.config import ProviderConfig
+from mcp_git.client import GitClient
+from hardmcp.models.git import (
+    Repo, Branch, FileContent, TreeItem,
+    Issue, IssueComment,
+    PullRequest, PRFile, PRComment,
+    Pipeline, PipelineJob,
+    User, Organization,
+    CodeResult,
+)
 
 
 class GitHubClient(GitClient):
     """Client wrapper around PyGithub."""
 
-    def __init__(self, provider_name: str, token: str, base_url: str = "", user: str = ""):
-        super().__init__(provider_name, token, base_url, user)
-        kwargs: dict[str, Any] = {"login_or_token": token}
-        if base_url:
-            kwargs["base_url"] = base_url.rstrip("/")
+    def __init__(self, config: ProviderConfig):
+        super().__init__(config)
+        kwargs: dict[str, Any] = {"login_or_token": config.token}
+        if config.base_url:
+            kwargs["base_url"] = config.base_url.rstrip("/")
         self._gh = Github(**kwargs)
 
     @property
@@ -352,7 +355,7 @@ class GitHubClient(GitClient):
             # PyGithub doesn't have a direct job log method; use the raw URL
             import requests
             url = f"{repo.url}/actions/jobs/{job_id}/logs"
-            headers = {"Authorization": f"Bearer {self._token}", "Accept": "application/vnd.github+json"}
+            headers = {"Authorization": f"Bearer {self._config.token}", "Accept": "application/vnd.github+json"}
             resp = requests.get(url, headers=headers, allow_redirects=True, timeout=30)
             resp.raise_for_status()
             return resp.text

@@ -4,6 +4,8 @@ import os
 
 import pytest
 
+from hardmcp.config import ProviderConfig
+
 
 @pytest.fixture(scope="session")
 def github_base_url():
@@ -20,24 +22,26 @@ def gitlab_base_url():
 @pytest.fixture
 def github_client(github_base_url):
     """GitHubClient pointed at the WireMock mock."""
-    from mcp_git.clients.github import GitHubClient
+    from mcp_git.providers.github import GitHubClient
 
-    return GitHubClient(
-        provider_name="test-github",
+    config = ProviderConfig(
+        provider_type="github",
         token="test-token",
         base_url=github_base_url,
-        user="testuser",
+        extra={"user": "testuser"},
     )
+    return GitHubClient(config)
 
 
 @pytest.fixture
 def gitlab_client(gitlab_base_url):
     """GitLabClient pointed at the WireMock mock."""
-    from mcp_git.clients.gitlab import GitLabClient
+    from mcp_git.providers.gitlab import GitLabClient
 
-    return GitLabClient(
-        provider_name="test-gitlab",
+    config = ProviderConfig(
+        provider_type="gitlab",
         token="test-token",
         base_url=gitlab_base_url,
-        user="testuser",
+        extra={"user": "testuser"},
     )
+    return GitLabClient(config)

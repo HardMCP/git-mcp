@@ -2,6 +2,9 @@
 
 from fastmcp import FastMCP
 
+from hardmcp.config import ProviderConfig
+from hardmcp.permissions import PermissionConfig
+
 from mcp_git.tools import (
     repos as repos_tools,
     issues as issues_tools,
@@ -13,12 +16,17 @@ from mcp_git.tools import (
 )
 
 
-def register_all(mcp: FastMCP) -> None:
+def register_all(
+    mcp: FastMCP,
+    provider_config: ProviderConfig,
+    permission_config: PermissionConfig,
+    client,
+) -> None:
     """Register all tools with the MCP server."""
-    repos_tools.register(mcp)
-    issues_tools.register(mcp)
-    pr_tools.register(mcp)
-    pipelines_tools.register(mcp)
-    users_tools.register(mcp)
-    search_tools.register(mcp)
-    batch_tools.register(mcp)
+    repos_tools.register(mcp, permission_config, client)
+    issues_tools.register(mcp, permission_config, client)
+    pr_tools.register(mcp, permission_config, client)
+    pipelines_tools.register(mcp, permission_config, client)
+    users_tools.register(mcp, permission_config, client)
+    search_tools.register(mcp, permission_config, client)
+    batch_tools.register(mcp, permission_config, client)

@@ -1,4 +1,4 @@
-"""Anthropic Batch API export tools for multi-provider."""
+"""Anthropic Batch API export tools."""
 
 from __future__ import annotations
 
@@ -8,7 +8,8 @@ import uuid
 
 from fastmcp import FastMCP
 
-from mcp_git.config import get_client
+from hardmcp.permissions import PermissionCategory, PermissionConfig
+from hardmcp.server import tool_with_permission
 
 DEFAULT_BATCH_MODEL = os.environ.get("MCP_BATCH_MODEL", "claude-sonnet-4-20250514")
 
@@ -40,22 +41,20 @@ def _batch_line(custom_id: str, system: str, user_content: str, model: str = DEF
     })
 
 
-def register(mcp: FastMCP) -> None:
+def register(mcp: FastMCP, perms: PermissionConfig, client) -> None:
     """Register batch export tools."""
 
-    @mcp.tool()
+    @tool_with_permission(mcp, perms, PermissionCategory.READ)
     async def export_pr_review_batch(
-        provider: str = "",
         repo_path: str = "",
         state: str = "open",
         model: str = DEFAULT_BATCH_MODEL,
     ) -> str:
         """Export open pull requests as Anthropic Batch API JSONL for code review.
 
-        Requires: GitHub — Pull requests: Read | GitLab — read_api scope
+        Requires: GitHub -- Pull requests: Read | GitLab -- read_api scope
 
         Args:
-            provider: Provider instance name (empty = default).
             repo_path: Repository path.
             state: PR state filter (default: open).
             model: Anthropic model to use for reviews.
@@ -63,7 +62,6 @@ def register(mcp: FastMCP) -> None:
         Returns:
             JSONL string ready for Anthropic Batch API submission.
         """
-        client = get_client(provider)
         prs = await client.list_pull_requests(repo_path, state=state, per_page=100)
         lines: list[str] = []
         for pr in prs:
@@ -83,24 +81,22 @@ def register(mcp: FastMCP) -> None:
                 f"## PR Details\n{str(pr)}\n\n"
                 f"## Changes\n{diff_text}"
             )
-            custom_id = f"pr-review-{client.provider_name}-{pr.number}-{uuid.uuid4().hex[:8]}"
+            custom_id = f"pr-review-{pr.number}-{uuid.uuid4().hex[:8]}"
             lines.append(_batch_line(custom_id, CODE_REVIEW_SYSTEM, user_content, model))
 
         return "\n".join(lines)
 
-    @mcp.tool()
+    @tool_with_permission(mcp, perms, PermissionCategory.READ)
     async def export_issue_triage_batch(
-        provider: str = "",
         repo_path: str = "",
         state: str = "open",
         model: str = DEFAULT_BATCH_MODEL,
     ) -> str:
         """Export open issues as Anthropic Batch API JSONL for triage/categorization.
 
-        Requires: GitHub — Issues: Read | GitLab — read_api scope
+        Requires: GitHub -- Issues: Read | GitLab -- read_api scope
 
         Args:
-            provider: Provider instance name (empty = default).
             repo_path: Repository path.
             state: Issue state filter (default: open).
             model: Anthropic model to use for triage.
@@ -108,11 +104,10 @@ def register(mcp: FastMCP) -> None:
         Returns:
             JSONL string ready for Anthropic Batch API submission.
         """
-        client = get_client(provider)
         issues = await client.list_issues(repo_path, state=state, per_page=100)
         lines: list[str] = []
         for issue in issues:
-            custom_id = f"issue-triage-{client.provider_name}-{issue.number}-{uuid.uuid4().hex[:8]}"
+            custom_id = f"issue-triage-{issue.number}-{uuid.uuid4().hex[:8]}"
             lines.append(_batch_line(custom_id, ISSUE_TRIAGE_SYSTEM, str(issue), model))
 
         return "\n".join(lines)

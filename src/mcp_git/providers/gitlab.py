@@ -8,21 +8,24 @@ from typing import Any
 
 import gitlab as gl
 
-from mcp_git.clients.base import GitClient
-from mcp_git.models.repos import Repo, Branch, FileContent, TreeItem
-from mcp_git.models.issues import Issue, IssueComment
-from mcp_git.models.pull_requests import PullRequest, PRComment
-from mcp_git.models.pipelines import Pipeline, PipelineJob
-from mcp_git.models.users import User, Organization
+from hardmcp.config import ProviderConfig
+from mcp_git.client import GitClient
+from hardmcp.models.git import (
+    Repo, Branch, FileContent, TreeItem,
+    Issue, IssueComment,
+    PullRequest, PRComment,
+    Pipeline, PipelineJob,
+    User, Organization,
+)
 
 
 class GitLabClient(GitClient):
     """Client wrapper around python-gitlab."""
 
-    def __init__(self, provider_name: str, token: str, base_url: str = "", user: str = ""):
-        super().__init__(provider_name, token, base_url, user)
-        url = (base_url or "https://gitlab.com").rstrip("/")
-        self._gl = gl.Gitlab(url=url, private_token=token)
+    def __init__(self, config: ProviderConfig):
+        super().__init__(config)
+        url = (config.base_url or "https://gitlab.com").rstrip("/")
+        self._gl = gl.Gitlab(url=url, private_token=config.token)
 
     @property
     def provider_type(self) -> str:
@@ -46,7 +49,7 @@ class GitLabClient(GitClient):
         sort: str = "updated", per_page: int = 30, page: int = 1,
     ) -> list[Repo]:
         kwargs: dict = {"per_page": min(per_page, 100), "page": page}
-        if owner or self._user:
+        if owner or self._config.extra.get("user"):
             kwargs["owned"] = True
         if org:
             kwargs["membership"] = True
@@ -311,7 +314,7 @@ class GitLabClient(GitClient):
         assignee = d.get("assignee") or {}
         assignee_str = assignee.get("username", "") if isinstance(assignee, dict) else ""
         state = d.get("state", "")
-        # Normalize GitLab "opened" → "open"
+        # Normalize GitLab "opened" -> "open"
         if state == "opened":
             state = "open"
         return Issue(
